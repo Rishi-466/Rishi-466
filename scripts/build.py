@@ -561,10 +561,9 @@ def wins(th):
         b += g(trophy(cx, ty + 2, {"1": 1.25, "3": 1.05}.get(rank, .92), {"3": "#f0a070"}.get(rank, GOLD)), cls="fc", style=f"animation-delay:-{i * .4:.1f}s")
         if rank == "1":
             b += sparkle(cx + 24, ty - 50, 7, GOLD, .3) + sparkle(cx - 26, ty - 22, 5, GOLD, 1.5)
-        name = textwrap.wrap(h["event"], 13, break_long_words=False)   # a second line grows upward so baselines stay shared
-        assert len(name) <= 2, h["event"]
-        y = gy + 70
-        b += "".join(tx(cx, y - 16 * (len(name) - 1 - j), s, 12.5, T["ink"], "s", 800, "middle") for j, s in enumerate(name))
+        assert len(h["event"]) <= 15, f'event name too long for one line: {h["event"]}'
+        y = gy + 56
+        b += tx(cx, y, h["event"], 12.5 if len(h["event"]) <= 13 else 11, T["ink"], "s", 800, "middle")   # one line each keeps the row level
         y += 16
         b += tx(cx, y, res, 11.5, T["acc"]["butter" if rank != "3" else "peach"], "r", 700, "middle", .3)
         y += 3
