@@ -16,38 +16,250 @@
   },
   "tagline_ideas": "AI/ML engineer-in-training building trustworthy AI for health, civic tech and the planet. Write your own copy; do not reuse Nikshith's wording.",
   "experience": [
-    {"org": "Studlyf", "role": "TODO role", "dates": "TODO"},
-    {"org": "Swecha (open source)", "role": "TODO role", "dates": "TODO"},
-    {"org": "ExcelR", "role": "TODO role", "dates": "TODO"},
-    {"org": "Vault of Codes", "role": "Intern", "dates": "2025"},
-    {"org": "CodSoft", "role": "Web Development Intern", "dates": "2025"}
+    {
+      "org": "Studlyf",
+      "role": "TODO role",
+      "dates": "TODO"
+    },
+    {
+      "org": "Swecha (open source)",
+      "role": "TODO role",
+      "dates": "TODO"
+    },
+    {
+      "org": "ExcelR",
+      "role": "TODO role",
+      "dates": "TODO"
+    },
+    {
+      "org": "Vault of Codes",
+      "role": "Intern",
+      "dates": "2025"
+    },
+    {
+      "org": "CodSoft",
+      "role": "Web Development Intern",
+      "dates": "2025"
+    }
   ],
   "hackathons": {
     "summary": "8 wins, national + international (team wins with Nikshith Nooka)",
     "list": [
-      {"event": "Paranox 2.0", "detail": "Duality AI · New Delhi", "result": "1st place"},
-      {"event": "HACK-A-THON 1.0", "detail": "eHRS · international", "result": "3rd place"},
-      {"event": "Darknetrix", "detail": "GeoSick AI", "result": "Winner"},
-      {"event": "Code Surfers", "detail": "GeoSick AI", "result": "Winner"},
-      {"event": "Aignite", "detail": "Performance Predictor", "result": "Winner"},
-      {"event": "Promptathon", "detail": "Ojas AI", "result": "Winner"},
-      {"event": "Build With AI", "detail": "VanRaksha", "result": "Winner"},
-      {"event": "Nav Nirman", "detail": "PetGuide AI", "result": "Winner"}
+      {
+        "event": "Paranox 2.0",
+        "detail": "Duality AI · New Delhi",
+        "result": "1st place"
+      },
+      {
+        "event": "HACK-A-THON 1.0",
+        "detail": "eHRS · international",
+        "result": "3rd place"
+      },
+      {
+        "event": "Darknetrix",
+        "detail": "GeoSick AI",
+        "result": "Winner"
+      },
+      {
+        "event": "Code Surfers",
+        "detail": "GeoSick AI",
+        "result": "Winner"
+      },
+      {
+        "event": "Aignite",
+        "detail": "Performance Predictor",
+        "result": "Winner"
+      },
+      {
+        "event": "Promptathon",
+        "detail": "Ojas AI",
+        "result": "Winner"
+      },
+      {
+        "event": "Build With AI",
+        "detail": "VanRaksha",
+        "result": "Winner"
+      },
+      {
+        "event": "Nav Nirman",
+        "detail": "PetGuide AI",
+        "result": "Winner"
+      }
     ]
   },
   "skills": {
-    "ai_ml": ["Python", "PyTorch", "TensorFlow", "Scikit-learn", "LangChain", "Hugging Face", "ONNX Runtime", "Ollama", "OpenCV", "RAG", "Multi-agent systems", "LLM evals"],
-    "web": ["TypeScript", "React", "Next.js", "Node.js", "FastAPI", "Tailwind CSS", "Three.js"],
-    "data_cloud": ["PostgreSQL", "MongoDB", "Supabase", "Firebase", "Docker", "GCP", "AWS", "Git"]
+    "ai_ml": [
+      "Python",
+      "PyTorch",
+      "TensorFlow",
+      "Scikit-learn",
+      "LangChain",
+      "Hugging Face",
+      "ONNX Runtime",
+      "Ollama",
+      "OpenCV",
+      "RAG",
+      "Multi-agent systems",
+      "LLM evals"
+    ],
+    "web": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "FastAPI",
+      "Tailwind CSS",
+      "Three.js"
+    ],
+    "data_cloud": [
+      "PostgreSQL",
+      "MongoDB",
+      "Supabase",
+      "Firebase",
+      "Docker",
+      "GCP",
+      "AWS",
+      "Git"
+    ]
   },
   "projects": [
-    {"name": "GovReason-RAG", "team": true, "repo": "https://github.com/Rishi-466/GovReason-Rag", "upstream": "https://github.com/nikshith-nooka/GovReason-Rag", "one_liner": "Evidence-contracted RAG for Indian welfare schemes that refuses to answer without a cited source."},
-    {"name": "GovBench-Clinical (GovMed-AI)", "team": true, "repo": "https://github.com/Rishi-466/GovMed-AI", "upstream": "https://github.com/nikshith-nooka/GovMed-AI", "one_liner": "Benchmark and clinician workbench for governed multi-agent clinical AI."},
-    {"name": "GeoSick", "team": true, "repo": "https://github.com/Rishi-466/GeoSick--AI", "upstream": "https://github.com/nikshith-nooka/GeoSick--AI", "live": "https://geosick.rishikas.cv", "one_liner": "Health risks around you, checked on your device: air, UV, heat, photo hazard scan, symptom checker. Hackathon winner (Darknetrix, Code Surfers)."},
-    {"name": "Plastivize", "team": true, "repo": "https://github.com/Rishi-466/Plastivize-AI", "upstream": "https://github.com/nikshith-nooka/Plastivize-AI", "live": "https://plastivize.rishikas.cv", "one_liner": "Computer-vision plastic sorting with gamified recycling rewards."},
-    {"name": "MediZen", "team": false, "repo": "https://github.com/Rishi-466/MediZen", "one_liner": "Medical info web app: anatomy explorer, medicine scanner, city health reports."},
-    {"name": "Product Manager", "team": false, "repo": "https://github.com/Rishi-466/product-manager-excelr", "one_liner": "E-commerce product CRUD app (ExcelR)."},
-    {"name": "Engagement Invitation", "team": false, "repo": "https://github.com/Rishi-466/engagement-invitation", "one_liner": "Animated web invitation with timeline, gallery and countdown."}
+    {
+      "name": "GovReason-RAG",
+      "team": true,
+      "repo": "https://github.com/Rishi-466/GovReason-Rag",
+      "upstream": "https://github.com/nikshith-nooka/GovReason-Rag",
+      "one_liner": "Evidence-contracted RAG for Indian welfare schemes that refuses to answer without a cited source.",
+      "live": "https://govreason.rishikas.cv",
+      "card": {
+        "tag": "RETRIEVAL · CIVIC AI",
+        "blurb": [
+          "Evidence-contracted RAG for Indian welfare schemes:",
+          "no cited source, no answer."
+        ],
+        "stack": [
+          "Python",
+          "FastAPI",
+          "Next.js",
+          "BM25 + dense"
+        ]
+      }
+    },
+    {
+      "name": "GovBench-Clinical (GovMed-AI)",
+      "team": true,
+      "repo": "https://github.com/Rishi-466/GovMed-AI",
+      "upstream": "https://github.com/nikshith-nooka/GovMed-AI",
+      "one_liner": "Benchmark and clinician workbench for governed multi-agent clinical AI.",
+      "live": "https://govmed.rishikas.cv",
+      "card": {
+        "title": "GovBench-Clinical",
+        "tag": "CLINICAL AI · BENCHMARK",
+        "blurb": [
+          "A benchmark and clinician workbench for governed,",
+          "multi-agent clinical AI."
+        ],
+        "stack": [
+          "Python",
+          "FastAPI",
+          "React"
+        ]
+      }
+    },
+    {
+      "name": "GeoSick",
+      "team": true,
+      "repo": "https://github.com/Rishi-466/GeoSick--AI",
+      "upstream": "https://github.com/nikshith-nooka/GeoSick--AI",
+      "live": "https://geosick.rishikas.cv",
+      "one_liner": "Health risks around you, checked on your device: air, UV, heat, photo hazard scan, symptom checker. Hackathon winner (Darknetrix, Code Surfers).",
+      "card": {
+        "tag": "IN-BROWSER AI · HEALTH",
+        "award": "WINNER · DARKNETRIX + CODE SURFERS",
+        "blurb": [
+          "Air, UV, heat, photo hazard scan and a symptom checker,",
+          "all checked on your own device."
+        ],
+        "stack": [
+          "React",
+          "Transformers.js",
+          "Three.js",
+          "Tesseract.js"
+        ]
+      }
+    },
+    {
+      "name": "Plastivize",
+      "team": true,
+      "repo": "https://github.com/Rishi-466/Plastivize-AI",
+      "upstream": "https://github.com/nikshith-nooka/Plastivize-AI",
+      "live": "https://plastivize.rishikas.cv",
+      "one_liner": "Computer-vision plastic sorting with gamified recycling rewards.",
+      "card": {
+        "tag": "COMPUTER VISION · CLIMATE",
+        "blurb": [
+          "Computer-vision plastic sorting that turns",
+          "recycling into a game with rewards."
+        ],
+        "stack": [
+          "React",
+          "Transformers.js",
+          "Dexie",
+          "Recharts"
+        ]
+      }
+    },
+    {
+      "name": "MediZen",
+      "team": false,
+      "repo": "https://github.com/Rishi-466/MediZen",
+      "one_liner": "Medical info web app: anatomy explorer, medicine scanner, city health reports.",
+      "card": {
+        "tag": "HEALTH · WEB APP",
+        "blurb": [
+          "Anatomy explorer, medicine scanner and",
+          "city health reports in one web app."
+        ],
+        "stack": [
+          "React",
+          "Supabase",
+          "Three.js"
+        ]
+      }
+    },
+    {
+      "name": "Product Manager",
+      "team": false,
+      "repo": "https://github.com/Rishi-466/product-manager-excelr",
+      "one_liner": "E-commerce product CRUD app (ExcelR).",
+      "card": {
+        "tag": "REACT · CRUD",
+        "blurb": [
+          "E-commerce product manager with sign-in",
+          "to add, edit and delete products."
+        ],
+        "stack": [
+          "React",
+          "TypeScript"
+        ]
+      }
+    },
+    {
+      "name": "Engagement Invitation",
+      "team": false,
+      "repo": "https://github.com/Rishi-466/engagement-invitation",
+      "one_liner": "Animated web invitation with timeline, gallery and countdown.",
+      "card": {
+        "tag": "MOTION · WEB",
+        "blurb": [
+          "Animated invitation with a story timeline,",
+          "gallery, schedule and countdown."
+        ],
+        "stack": [
+          "React",
+          "TypeScript"
+        ]
+      }
+    }
   ],
   "rules": [
     "Team projects must be labelled 'Team project' and credit Nikshith Nooka as co-builder; never imply solo authorship.",
