@@ -277,19 +277,19 @@ def o_geo(I):
 
 def o_recycle(I):
     K = I.k
-    R = .6 * K      # three chasing arrows: each runs up a side, bends round the corner and points along the next side
+    R = .64 * K     # three chasing arrows: each runs up a side, bends round the corner and points along the next side
     V = [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a))) for a in (-90, 30, 150)]
 
     def lerp(a, b, t):
         return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
 
-    sym, hw = "", .2 * K
+    sym, hw = "", .17 * K
     for i in range(3):
         a, b, c = V[i - 1], V[i], V[(i + 1) % 3]
-        s, m, tip = lerp(a, b, .62), lerp(b, c, .2), lerp(b, c, .46)
+        s, m, tip = lerp(a, b, .7), lerp(b, c, .34), lerp(b, c, .58)
         ux, uy = (c[0] - b[0]) / (R * 3 ** .5), (c[1] - b[1]) / (R * 3 ** .5)
-        sym += (el("polyline", points=f"{s[0]:.1f},{s[1]:.1f} {b[0]:.1f},{b[1]:.1f} {m[0]:.1f},{m[1]:.1f}", fill="none", stroke=W_, stroke_width=.16 * K, stroke_linejoin="round")
-                + el("polygon", points=f"{tip[0]:.1f},{tip[1]:.1f} {m[0] - uy * hw:.1f},{m[1] + ux * hw:.1f} {m[0] + uy * hw:.1f},{m[1] - ux * hw:.1f}", fill=W_, stroke=W_, stroke_width=1.5, stroke_linejoin="round"))
+        sym += (el("polyline", points=f"{s[0]:.1f},{s[1]:.1f} {b[0]:.1f},{b[1]:.1f} {m[0]:.1f},{m[1]:.1f}", fill="none", stroke=W_, stroke_width=.11 * K, stroke_linejoin="round")
+                + el("polygon", points=f"{tip[0]:.1f},{tip[1]:.1f} {m[0] - uy * hw:.1f},{m[1] + ux * hw:.1f} {m[0] + uy * hw:.1f},{m[1] - ux * hw:.1f}", fill=W_))
     bx_, by_ = I.p(1.75, 2.05, 2.3)
     cx_, cy_ = I.p(3.3, .7, 1.9)
     bottle = (I.cyl(1.75, 2.05, 2.3, .27, .72, SKY) + I.cyl(1.75, 2.05, 3.02, .12, .16, "#d6ecff") + I.cyl(1.75, 2.05, 3.18, .15, .1, CORAL)
