@@ -280,25 +280,26 @@ def o_geo(I):
 
 def o_recycle(I):
     K = I.k
-    R = .46 * K
+    R = .6 * K      # three chasing arrows: each runs up a side, bends round the corner and points along the next side
     V = [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a))) for a in (-90, 30, 150)]
-    sym = ""
+
+    def lerp(a, b, t):
+        return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+
+    sym, hw = "", .2 * K
     for i in range(3):
-        (ax, ay), (bx, by) = V[i], V[(i + 1) % 3]
-        dx, dy = bx - ax, by - ay
-        x1, y1, x2, y2 = ax + dx * .2, ay + dy * .2, ax + dx * .72, ay + dy * .72
-        ln = math.hypot(dx, dy)
-        ux, uy = dx / ln, dy / ln
-        h = .2 * K
-        sym += (el("line", x1=x1, y1=y1, x2=x2, y2=y2, stroke=W_, stroke_width=.13 * K, stroke_linecap="round")
-                + el("polygon", points=f"{x2 + ux * h:.1f},{y2 + uy * h:.1f} {x2 - uy * h * .6:.1f},{y2 + ux * h * .6:.1f} {x2 + uy * h * .6:.1f},{y2 - ux * h * .6:.1f}", fill=W_))
+        a, b, c = V[i - 1], V[i], V[(i + 1) % 3]
+        s, m, tip = lerp(a, b, .62), lerp(b, c, .2), lerp(b, c, .46)
+        ux, uy = (c[0] - b[0]) / (R * 3 ** .5), (c[1] - b[1]) / (R * 3 ** .5)
+        sym += (el("polyline", points=f"{s[0]:.1f},{s[1]:.1f} {b[0]:.1f},{b[1]:.1f} {m[0]:.1f},{m[1]:.1f}", fill="none", stroke=W_, stroke_width=.16 * K, stroke_linejoin="round")
+                + el("polygon", points=f"{tip[0]:.1f},{tip[1]:.1f} {m[0] - uy * hw:.1f},{m[1] + ux * hw:.1f} {m[0] + uy * hw:.1f},{m[1] - ux * hw:.1f}", fill=W_, stroke=W_, stroke_width=1.5, stroke_linejoin="round"))
     bx_, by_ = I.p(1.75, 2.05, 2.3)
     cx_, cy_ = I.p(3.3, .7, 1.9)
     bottle = (I.cyl(1.75, 2.05, 2.3, .27, .72, SKY) + I.cyl(1.75, 2.05, 3.02, .12, .16, "#d6ecff") + I.cyl(1.75, 2.05, 3.18, .15, .1, CORAL)
               + el("rect", x=bx_ - .33 * K, y=by_ - .5 * K, width=.66 * K, height=.26 * K, fill=W_, opacity=.75))
     coin = (el("circle", cx=cx_, cy=cy_ + 2.5, r=.36 * K, fill=mix(GOLD, "#a8481c", .35)) + el("circle", cx=cx_, cy=cy_, r=.36 * K, fill=GOLD)
             + star(cx_, cy_, .2 * K, W_))
-    return (I.box(1.0, 1.3, 0, 1.5, 1.5, 1.7, MINT, 3) + g(sym, transform=f"matrix({C30:.4f} .5 0 1 {I.p(1.75, 2.8, .82)[0]:.1f} {I.p(1.75, 2.8, .82)[1]:.1f})")
+    return (I.box(1.0, 1.3, 0, 1.5, 1.5, 1.7, MINT, 3) + g(sym, transform=f"matrix({C30:.4f} .5 0 1 {I.p(1.75, 2.8, .78)[0]:.1f} {I.p(1.75, 2.8, .78)[1]:.1f})")
             + I.box(.9, 1.2, 1.7, 1.7, 1.7, .2, mix(MINT, SH, .18), 3)
             + I.poly([(1.2, 1.5, 1.9), (2.4, 1.5, 1.9), (2.4, 2.7, 1.9), (1.2, 2.7, 1.9)], mix(MINT, SH, .55), 2)
             + g(bottle, cls="fb") + g(coin, cls="fc")
