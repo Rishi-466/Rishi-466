@@ -216,8 +216,8 @@
       "card": {
         "tag": "HEALTH · WEB APP",
         "blurb": [
-          "Anatomy explorer, medicine scanner and",
-          "city health reports in one web app."
+          "Anatomy explorer, medicine scanner",
+          "and city health reports in one app."
         ],
         "stack": [
           "React",
@@ -234,7 +234,7 @@
       "card": {
         "tag": "REACT · CRUD",
         "blurb": [
-          "E-commerce product manager with sign-in",
+          "E-commerce product manager: sign in",
           "to add, edit and delete products."
         ],
         "stack": [
@@ -251,7 +251,7 @@
       "card": {
         "tag": "MOTION · WEB",
         "blurb": [
-          "Animated invitation with a story timeline,",
+          "Animated invitation: story timeline,",
           "gallery, schedule and countdown."
         ],
         "stack": [

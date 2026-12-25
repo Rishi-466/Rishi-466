@@ -512,7 +512,7 @@ def project_row(p, i, th):
 
 def project_card(p, i, n, th):
     T, c = TH[th], p["card"]
-    W, H, gap = round(830 / n, 2), 330, 12
+    W, H, gap = round(830 / n, 2), 314, 12
     padl, padr = gap * i / n, gap * (n - 1 - i) / n
     key = PROJ[slug(p)][1]
     b = panel(W, H, th, (1, 2, 3)[i % 3], padl, padr, seed=31 + i)
@@ -520,10 +520,9 @@ def project_card(p, i, n, th):
     b += scene(Iso(cx, 44, 25), p, i * 1.7)
     b += tx(x, 200, c["tag"], 11, T["acc"][key], "r", 700, ls=1) + tx(W - padr - 22, 200, "Personal project", 11, T["mut"], "s", 600, "end")
     b += tx(x, 226, c.get("title", p["name"]), 19.5, T["ink"], "r", 800, ls=-.3)
-    lines = textwrap.wrap(" ".join(c["blurb"]), 36)
-    b += "".join(tx(x, 247 + j * 16.5, s, 12, T["mut"], "s", 500) for j, s in enumerate(lines))
-    b += tx(x, 308, " · ".join(c["stack"]), 11.5, T["ink"], "s", 700)
-    return svg(f"p-{slug(p)}-{th}.svg", W, H, b, project_label(p)), len(lines)
+    b += "".join(tx(x, 247 + j * 16.5, s, 12, T["mut"], "s", 500) for j, s in enumerate(c["blurb"]))
+    b += tx(x, 292, " · ".join(c["stack"]), 11.5, T["ink"], "s", 700)
+    return svg(f"p-{slug(p)}-{th}.svg", W, H, b, project_label(p))
 
 
 # ───────────────────────────── hackathons: a row of pedestals ─────────────────────────────
@@ -690,7 +689,6 @@ def build():
 
     def pic(base, fn, pct=100, href=None):
         label = [fn(th) for th in ("light", "dark")][0]
-        label = label[0] if isinstance(label, tuple) else label
         tag = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{base}-dark.svg">'
                f'<img src="assets/{base}-light.svg" width="{pct}%" alt="{e(label)}"></picture>')
         return f'<a href="{e(href)}">{tag}</a>' if href else tag
@@ -724,10 +722,8 @@ def build():
     for th in ("light", "dark"):
         for p in team:
             assert "Team project · with Nikshith Nooka" in (OUT / f"p-{slug(p)}-{th}.svg").read_text(encoding="utf-8"), p["name"]
-        for i, p in enumerate(own):
-            assert project_card(p, i, len(own), th)[1] <= 3, f'blurb too long for card: {p["name"]}'
     for p in F["projects"]:
-        assert len(p["card"]["blurb"]) == 2 and all(len(s) <= 60 for s in p["card"]["blurb"]), p["name"]
+        assert len(p["card"]["blurb"]) == 2 and all(len(s) <= (60 if p.get("team") else 36) for s in p["card"]["blurb"]), f'blurb must be two lines that fit the card: {p["name"]}'
     blob = readme + "".join(f.read_text(encoding="utf-8") for f in files)
     assert "TODO" not in blob and "Gemini" not in blob
     assert ("linkedin" in readme.lower()) == known(F.get("linkedin"))
