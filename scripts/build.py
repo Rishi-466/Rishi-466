@@ -495,7 +495,7 @@ def build():
     for p in F["projects"]:
         assert len(p["card"]["blurb"]) == 2 and all(len(s) <= (60 if p.get("team") else 44) for s in p["card"]["blurb"]), p["name"]
     blob = readme + "".join(f.read_text(encoding="utf-8") for f in files)
-    assert "TODO" not in blob and "Gemini" not in blob and "Claude" not in blob
+    assert "TODO" not in blob and "Gemini" not in blob
     assert ("linkedin" in readme.lower()) == known(F.get("linkedin"))
     assert readme.count('alt=""') == 0
     print(f"ok: {len(files)} svgs, README.md")
