@@ -201,14 +201,11 @@ def panel(w, h, th, tint, padl=0, padr=0, seed=1):
     a, b = TH[th]["tints"][tint]
     rnd, pw = random.Random(seed), w - padl - padr
     out = el("rect", x=padl, y=0, width=pw, height=h, rx=30, fill=lg(a, b))
-    for i in range(max(5, int(pw * h) // 14000)):
+    for i in range(max(5, int(pw * h) // 14000) if th == "dark" else 0):       # stars at night; the day sky stays clean
         x, y = padl + 16 + rnd.random() * (pw - 32), 14 + rnd.random() * (h - 28)
-        if th == "dark":
-            out += el("circle", cx=round(x, 1), cy=round(y, 1), r=round(.6 + rnd.random() * .7, 1), fill=W_,
-                      opacity=round(.15 + rnd.random() * .3, 2), cls="tw" if i % 3 == 0 else None,
-                      style=f"animation-delay:-{i * .37:.1f}s" if i % 3 == 0 else None)
-        else:
-            out += el("circle", cx=round(x, 1), cy=round(y, 1), r=round(1.5 + rnd.random() * 2, 1), fill=W_, opacity=.85)
+        out += el("circle", cx=round(x, 1), cy=round(y, 1), r=round(.6 + rnd.random() * .7, 1), fill=W_,
+                  opacity=round(.15 + rnd.random() * .3, 2), cls="tw" if i % 3 == 0 else None,
+                  style=f"animation-delay:-{i * .37:.1f}s" if i % 3 == 0 else None)
     return out
 
 
