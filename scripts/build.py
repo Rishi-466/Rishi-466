@@ -620,28 +620,23 @@ def experience(th):
 
 # ───────────────────────────── skills: three towers of bricks ─────────────────────────────
 def skills(th):
-    T, W, H = TH[th], 830, 318
+    T, W, H = TH[th], 830, 300
     sk = F["skills"]
     groups = [("AI & ML", sk["ai_ml"], 310, ("#b8a4ff", "#cdbfff", "#ffb0cb")), ("Web", sk["web"], 200, ("#9ad3ff", "#96e6c4", "#bfe4ff")),
               ("Data & cloud", sk["data_cloud"], 200, ("#ffc4a0", "#ffe083", "#ffd3b8"))]
     b = panel(W, H, th, 3, seed=13)
-    x, ground, bh, dep, gap = 36, 276, 29, 7, 4
+    x, ground, bh, dep, gap = 36, 260, 29, 7, 4
     for gi, (name, items, gw, cols) in enumerate(groups):
-        rows, cur, used = [], [], 0
-        for it in items:
-            w = len(it) * 7.3 + 26
-            if cur and used + w + gap > gw:
-                rows.append(cur)
-                cur, used = [], 0
-            cur.append((it, w))
-            used += w + gap
-        rows.append(cur)
-        rows.sort(key=lambda r: -sum(w for _, w in r))      # widest course at the bottom
+        rows = [[] for _ in range(4)]       # every tower has four courses, so the headings share one line
+        for it in sorted(items, key=len, reverse=True):     # longest name into the emptiest course
+            min(rows, key=lambda r: sum(w for _, w in r)).append((it, len(it) * 7.3 + 26))
+        rows.sort(key=lambda r: (-len(r), -sum(w for _, w in r)))      # fullest course at the bottom
         b += el("ellipse", cx=x + gw / 2, cy=ground + 12, rx=gw * .52, ry=11, fill=SH, opacity=.13)
         y, k = ground - bh, 0
         for r in rows:
             tot = sum(w for _, w in r) + gap * (len(r) - 1)
             scale = min((gw - gap * (len(r) - 1)) / (tot - gap * (len(r) - 1)), 1.35)
+            assert scale > .88, f"{name}: course too full for its tower"
             rw = sum(w * scale for _, w in r) + gap * (len(r) - 1)
             bx = x + (gw - rw) / 2
             for it, w in r:
