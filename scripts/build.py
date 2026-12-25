@@ -477,14 +477,25 @@ def stats(th):
             t = "".join(I.box(-.7, -.7, j * .4, 1.4, 1.4, .36, LILAC if j % 2 else "#cbbcff") for j in range(full))
             t += I.box(-.7, -.7, full * .4, 1.4, 1.4, (cg - full) * .4, CORAL)
             z = full * .4 + (cg - full) * .4 + .04
-            t += g(I.box(-.7, -.7, z, 1.4, 1.4, 4.0 - z, W_ if th == "dark" else PLUM), opacity=.22)
+            ghost = W_ if th == "dark" else PLUM                # the part of the 10 that is not filled
+            rim = " ".join(f"{a:.1f},{b:.1f}" for a, b in (I.p(x, y, 4.0) for x, y in ((-.7, -.7), (.7, -.7), (.7, .7), (-.7, .7))))
+            mx, my = I.p(.7, -.7, 4.0)
+            t += (g(I.box(-.7, -.7, z, 1.4, 1.4, 4.0 - z, ghost), opacity=.3)
+                  + el("polygon", points=rim, fill="none", stroke=T["acc"]["lilac"], stroke_width=1.6, stroke_dasharray="4 3", stroke_linejoin="round")
+                  + el("line", x1=mx + 4, y1=my, x2=mx + 16, y2=my, stroke=T["mut"], stroke_width=1.5, stroke_linecap="round")
+                  + tx(mx + 20, my + 4, "10", 11.5, T["mut"], "s", 700))
+            fx, fy = I.p(.7, -.7, cg * .4)
+            t += (el("line", x1=fx + 4, y1=fy + 3, x2=fx + 16, y2=fy + 3, stroke=T["acc"]["coral"], stroke_width=1.5, stroke_linecap="round")
+                  + tx(fx + 20, fy + 12, ed["cgpa"], 11.5, T["acc"]["coral"], "s", 700))
         elif i == 2:    # one cube per project: team builds below, personal on top
             cubes = [(x, y, 0, MINT) for x in (-1, 0) for y in (-1, 0)][:nteam] + [(-.5, -1, 1, PEACH), (-.5, 0, 1, PEACH), (-.5, -.5, 2, PEACH)][:len(pj) - nteam]
             t = "".join(g(I.box(x + .04, y + .04, z, .92, .92, .92, c), cls="fc" if z == 2 else None) for x, y, z, c in cubes)
         else:           # one block per organisation
             t = "".join(I.box(-.65 + dx, -.65 + dy, j * .64, 1.3, 1.3, .6, c)
                         for j, (dx, dy, c) in enumerate(((0, 0, SKY), (.12, -.06, CORAL), (-.08, .1, BUTTER), (.1, .08, MINT), (-.04, -.08, LILAC))[:norg]))
-        b += t + (tx(cx, 248, num, 32, T["ink"], "r", 800, "middle") + tx(cx, 268, lab, 13.5, T["acc"][key], "s", 700, "middle")
+        num_ = el("text", e(num) + (el("tspan", "/10", font_size=16, fill=T["mut"]) if i == 1 else ""),
+                  x=cx, y=248, cls="r", font_size=32, font_weight=800, fill=T["ink"], text_anchor="middle")
+        b += t + (num_ + tx(cx, 268, lab, 13.5, T["acc"][key], "s", 700, "middle")
                   + tx(cx, 285, sub, 11.5, T["mut"], "s", 500, "middle"))
     return svg(f"stats-{th}.svg", W, H, b, " · ".join(f"{n} {l} ({s})" for n, l, s, _ in items))
 
