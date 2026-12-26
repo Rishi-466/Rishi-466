@@ -209,6 +209,44 @@
       }
     },
     {
+      "name": "News Intelligence",
+      "team": false,
+      "repo": "https://github.com/Rishi-466/tech-news-intelligence",
+      "one_liner": "Live headlines from about 900 publisher feeds in 14 languages, grouped into stories, with topic and region filters.",
+      "live": "https://rishi-466.github.io/tech-news-intelligence/",
+      "card": {
+        "tag": "NEWS · OPEN DATA",
+        "blurb": [
+          "Live headlines from 900 feeds in 14",
+          "languages. No server, no API key."
+        ],
+        "stack": [
+          "Python",
+          "scikit-learn",
+          "React",
+          "GitHub Actions"
+        ]
+      }
+    },
+    {
+      "name": "Evidence Travel Planner",
+      "team": false,
+      "repo": "https://github.com/Rishi-466/evidence-travel-planner",
+      "one_liner": "Command-line day planner for Hyderabad on open data. Nothing checked in the field yet.",
+      "card": {
+        "tag": "PLANNING · OPEN DATA",
+        "blurb": [
+          "Day planner for Hyderabad: filters,",
+          "a solver and a separate validator."
+        ],
+        "stack": [
+          "Python",
+          "OR-Tools",
+          "SQLite"
+        ]
+      }
+    },
+    {
       "name": "MediZen",
       "team": false,
       "repo": "https://github.com/Rishi-466/MediZen",

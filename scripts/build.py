@@ -345,7 +345,35 @@ def o_envelope(I):
             + sparkle(cx + 1.0 * K, cy - 2.3 * K, .2 * K, GOLD, .5) + sparkle(cx - .9 * K, cy - 2.2 * K, .14 * K, GOLD, 1.4))
 
 
+def o_news(I):
+    K = I.k
+    page = (el("rect", x=.18 * K, y=.2 * K, width=2.24 * K, height=.3 * K, rx=.05 * K, fill=NAVY)
+            + "".join(el("rect", x=.18 * K, y=(.68 + i * .26) * K, width=(1.0, .8, .95, .6)[i] * K, height=.11 * K, rx=.05 * K, fill="#cdc3f7") for i in range(4))
+            + el("rect", x=1.42 * K, y=.68 * K, width=1.0 * K, height=.9 * K, rx=.08 * K, fill=SKY))
+    dx, dy = I.p(3.3, 1.1, 1.7)
+    return (I.box(.7, .8, 0, 2.6, 2.0, .14, mix(W_, SH, .12)) + I.box(.6, .9, .14, 2.6, 2.0, .14, mix(W_, SH, .06)) + I.box(.5, 1.0, .28, 2.6, 2.0, .14, W_)
+            + I.on_top(.5, 1.0, .42, page)
+            + g(el("circle", cx=dx, cy=dy + 2.5, r=.3 * K, fill=mix(CORAL, SH, .3)) + el("circle", cx=dx, cy=dy, r=.3 * K, fill=CORAL), cls="fc")
+            + sparkle(dx - 3.3 * K, dy - .2 * K, .16 * K, GOLD, .8))
+
+
+def o_pin(I):
+    K = I.k
+    route = (el("rect", x=.25 * K, y=.25 * K, width=.8 * K, height=.55 * K, rx=.08 * K, fill=mix(MINT, W_, .5))
+             + el("rect", x=1.7 * K, y=1.4 * K, width=.85 * K, height=.55 * K, rx=.08 * K, fill=mix(SKY, W_, .5))
+             + el("path", d=f"M{.35 * K:.1f},{1.7 * K:.1f}C{.9 * K:.1f},{.7 * K:.1f} {1.5 * K:.1f},{1.9 * K:.1f} {2.2 * K:.1f},{.7 * K:.1f}", fill="none",
+                  stroke=CORAL, stroke_width=.1 * K, stroke_linecap="round", stroke_dasharray=f"{.2 * K:.1f} {.2 * K:.1f}")
+             + el("circle", cx=.35 * K, cy=1.7 * K, r=.13 * K, fill=NAVY))
+    px, py = I.p(.6 + 2.2, .9 + .7, .3)   # the far end of the route
+    r = .42 * K
+    pin = (el("path", d=f"M{px:.1f},{py:.1f}L{px - r * .72:.1f},{py - r * 1.5:.1f}A{r:.1f},{r:.1f} 0 1 1 {px + r * .72:.1f},{py - r * 1.5:.1f}Z", fill=lg(CORAL, mix(CORAL, SH, .28), True))
+           + el("circle", cx=px, cy=py - r * 2.2, r=r * .4, fill=W_))
+    return (I.box(.6, .9, 0, 2.8, 2.2, .3, W_) + I.on_top(.6, .9, .3, route)
+            + el("ellipse", cx=px, cy=py, rx=.3 * K, ry=.11 * K, fill=SH, opacity=.2) + g(pin, cls="fb"))
+
+
 PROJ = {  # repo slug -> (object, colour key)
+    "tech-news-intelligence": (o_news, "sky"), "evidence-travel-planner": (o_pin, "mint"),
     "govreason-rag": (o_rag, "lilac"), "govmed-ai": (o_clinical, "coral"), "geosick-ai": (o_geo, "sky"), "plastivize-ai": (o_recycle, "mint"),
     "medizen": (o_pill, "peach"), "product-manager-excelr": (o_boxes, "butter"), "engagement-invitation": (o_envelope, "pink"),
 }
@@ -485,7 +513,8 @@ def stats(th):
             t += (el("line", x1=fx + 4, y1=fy + 3, x2=fx + 16, y2=fy + 3, stroke=T["acc"]["coral"], stroke_width=1.5, stroke_linecap="round")
                   + tx(fx + 20, fy + 12, ed["cgpa"], 11.5, T["acc"]["coral"], "s", 700))
         elif i == 2:    # one cube per project: team builds below, personal on top
-            cubes = [(x, y, 0, MINT) for x in (-1, 0) for y in (-1, 0)][:nteam] + [(-.5, -1, 1, PEACH), (-.5, 0, 1, PEACH), (-.5, -.5, 2, PEACH)][:len(pj) - nteam]
+            cubes = [(x, y, 0, MINT) for x in (-1, 0) for y in (-1, 0)][:nteam] + ([(-.5, -1, 1, PEACH), (-.5, 0, 1, PEACH), (-.5, -.5, 2, PEACH)] if len(pj) - nteam <= 3
+                                                                                   else [(x, y, 1, PEACH) for x in (-1, 0) for y in (-1, 0)] + [(-.5, -.5, 2, PEACH)])[:len(pj) - nteam]
             t = "".join(g(I.box(x + .04, y + .04, z, .92, .92, .92, c), cls="fc" if z == 2 else None) for x, y, z, c in cubes)
         else:           # one block per organisation
             t = "".join(I.box(-.65 + dx, -.65 + dy, j * .64, 1.3, 1.3, .6, c)
@@ -705,7 +734,10 @@ def build():
     live = " · ".join(f'<a href="{p["live"]}">{e(p["card"].get("title", p["name"]))}</a>' for p in F["projects"] if p.get("live"))
     rows = [pic("hero", hero, href=F["site"]), pic("stats", stats)]
     rows += [pic(f"p-{slug(p)}", lambda th, p=p, i=i: project_row(p, i, th), href=p["repo"]) for i, p in enumerate(team)]
-    rows += ["".join(pic(f"p-{slug(p)}", lambda th, p=p, i=i: project_card(p, i, len(own), th), round(100 / len(own), 2), p["repo"]) for i, p in enumerate(own)),
+    # personal cards, at most three to a row; a short row goes first
+    for row in ([own[:len(own) % 3]] if len(own) % 3 else []) + [own[j:j + 3] for j in range(len(own) % 3, len(own), 3)]:
+        rows.append("".join(pic(f"p-{slug(p)}", lambda th, p=p, i=i, n=len(row): project_card(p, i, n, th), round(100 / len(row), 2), p["repo"]) for i, p in enumerate(row)))
+    rows += [
              f'<b>Try them live:</b> {live} · <a href="{gh}?tab=repositories">all repositories</a>',
              pic("wins", wins), pic("experience", experience), pic("skills", skills),
              "".join(pic(f"c-{s}", lambda th, a=(s, lab, v, i, nc, c): contact(*a, th), pct, href) for i, (s, lab, v, href, c) in enumerate(contacts))]
